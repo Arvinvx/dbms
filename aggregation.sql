@@ -12,8 +12,8 @@ SELECT user_id, COUNT(*) FROM conversations GROUP BY user_id;
 
 SELECT user_id, COUNT(*) FROM conversations GROUP BY user_id HAVING COUNT(*) > 1;
 
-SELECT c.id, c.title, COUNT(m.id) AS message_count
-FROM conversations c
-LEFT JOIN messages m ON c.id = m.conversation_id
-GROUP BY c.id, c.title
-ORDER BY c.id;
+SELECT conversations.id, conversations.title, COUNT(messages.id) AS message_count
+FROM conversations
+LEFT JOIN messages ON conversations.id = messages.conversation_id
+GROUP BY conversations.id, conversations.title
+ORDER BY conversations.id;
